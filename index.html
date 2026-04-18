@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abel Boutcheu | Auteur · Influenceur · Coach Relations</title>
+  <meta name="description" content="Abel Boutcheu — Auteur de 'La Femme Prédatrice', créateur de contenu viral et coach en relations amoureuses. La vérité sur les couples, sans filtre." />
+  <meta name="keywords" content="Abel Boutcheu, La Femme Prédatrice, influenceur Cameroun, coach couple, TikTok Afrique, relations amoureuses" />
+  <meta property="og:title" content="Abel Boutcheu | Auteur · Influenceur · Coach Relations" />
+  <meta property="og:description" content="Auteur, créateur de contenu viral et coach. La vérité sur les couples, sans filtre." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --teal:    #5EB8B0;
+      --teal2:   #3D9E96;
+      --teal-glow: rgba(94,184,176,0.18);
+      --orange:  #CC785C;
+      --orange2: #E8956E;
+      --dark:    #0B0C0F;
+      --dark2:   #111318;
+      --dark3:   #181C22;
+      --dark4:   #20252E;
+      --cream:   #EEE9E3;
+      --cream2:  #D9D1C8;
+      --dim:     #7A8090;
+      --white:   #FFFFFF;
+      --gold:    #C9A96E;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      background: var(--dark);
+      color: var(--cream2);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    .cur { width:10px;height:10px;background:var(--teal);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .15s; }
+    .cur-ring { width:38px;height:38px;border:1.5px solid var(--teal);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;opacity:.55;transition:all .25s ease; }
+
+    ::-webkit-scrollbar { width:4px; }
+    ::-webkit-scrollbar-track { background:var(--dark2); }
+    ::-webkit-scrollbar-thumb { background:var(--teal);border-radius:2px; }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content:'';
+      position:fixed;inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none;z-index:1;opacity:.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      padding:1.4rem 3rem;
+      display:flex;align-items:center;justify-content:space-between;
+      transition: all .4s ease;
+    }
+    nav.scrolled {
+      background:rgba(11,12,15,.92);
+      backdrop-filter:blur(14px);
+      padding:1rem 3rem;
+      border-bottom:1px solid rgba(94,184,176,.12);
+    }
+    .nav-logo {
+      font-family:'Syne',sans-serif;
+      font-weight:800;font-size:1.05rem;
+      letter-spacing:.05em;
+      color:var(--cream);text-decoration:none;
+    }
+    .nav-logo span { color:var(--teal); }
+    .nav-links { display:flex;gap:2.5rem;list-style:none; }
+    .nav-links a {
+      text-decoration:none;color:var(--dim);
+      font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+      transition:color .3s;position:relative;
+    }
+    .nav-links a::after {
+      content:'';position:absolute;bottom:-4px;left:0;
+      width:0;height:1px;background:var(--teal);transition:width .3s;
+    }
+    .nav-links a:hover { color:var(--cream); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-cta {
+      padding:.5rem 1.4rem;
+      border:1px solid var(--teal);color:var(--teal);
+      border-radius:2px;font-size:.78rem;font-weight:500;
+      letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+      transition:all .3s;
+    }
+    .nav-cta:hover { background:var(--teal);color:var(--dark); }
+
+    .hamburger { display:none;flex-direction:column;gap:5px;cursor:none;z-index:200; }
+    .hamburger span { display:block;width:24px;height:2px;background:var(--cream);border-radius:2px;transition:all .3s; }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    .mob-menu { display:none;position:fixed;inset:0;background:rgba(11,12,15,.97);z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem; }
+    .mob-menu.open { display:flex; }
+    .mob-menu a { font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:700;color:var(--cream);text-decoration:none;transition:color .3s; }
+    .mob-menu a:hover { color:var(--teal); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height:100vh;position:relative;
+      display:flex;align-items:center;overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute;inset:0;
+      background:linear-gradient(140deg,#070810 0%,#0B0C0F 45%,#0c1318 100%);
+    }
+    .hero-bg::before {
+      content:'';position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse 65% 55% at 75% 45%, rgba(94,184,176,.1) 0%,transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(204,120,92,.07) 0%,transparent 60%);
+    }
+
+    /* Diagonal accent line */
+    .hero-deco {
+      position:absolute;inset:0;pointer-events:none;overflow:hidden;
+    }
+    .hero-deco::before {
+      content:'';
+      position:absolute;top:0;right:28%;
+      width:1px;height:100%;
+      background:linear-gradient(to bottom,transparent,rgba(94,184,176,.25) 30%,rgba(94,184,176,.25) 70%,transparent);
+    }
+    .hero-deco::after {
+      content:'';
+      position:absolute;
+      bottom:15%;right:14%;
+      width:90px;height:90px;
+      border:1px solid rgba(94,184,176,.2);
+      border-radius:50%;
+      animation:pulsing 3s ease infinite;
+    }
+    @keyframes pulsing {
+      0%,100%{transform:scale(1);opacity:.3;}
+      50%{transform:scale(1.15);opacity:.6;}
+    }
+
+    .hero-wrap {
+      position:relative;z-index:2;width:100%;
+      max-width:1220px;margin:0 auto;
+      padding:8rem 3rem 5rem;
+      display:grid;grid-template-columns:1fr 1fr;
+      align-items:center;gap:4rem;
+    }
+
+    .hero-eyebrow {
+      display:inline-flex;align-items:center;gap:.7rem;
+      font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;
+      color:var(--teal);margin-bottom:1.6rem;
+      opacity:0;animation:fadeUp .8s .3s ease forwards;
+    }
+    .hero-eyebrow::before { content:'';width:22px;height:1px;background:var(--teal); }
+
+    .hero-name {
+      font-family:'Syne',sans-serif;font-weight:800;
+      font-size:clamp(3.4rem,6.5vw,6rem);
+      line-height:.95;color:var(--cream);
+      letter-spacing:-.02em;margin-bottom:.8rem;
+      opacity:0;animation:fadeUp .9s .5s ease forwards;
+    }
+    .hero-name .accent { color:var(--teal); }
+
+    .hero-subtitle {
+      font-family:'Instrument Serif',serif;font-style:italic;
+      font-size:clamp(1rem,2vw,1.35rem);
+      color:var(--dim);margin-bottom:2rem;
+      line-height:1.5;
+      opacity:0;animation:fadeUp .9s .7s ease forwards;
+    }
+
+    .hero-tags {
+      display:flex;flex-wrap:wrap;gap:.6rem;
+      margin-bottom:2.5rem;
+      opacity:0;animation:fadeUp .9s .9s ease forwards;
+    }
+    .tag {
+      padding:.38rem .9rem;
+      background:rgba(94,184,176,.1);
+      border:1px solid rgba(94,184,176,.25);
+      border-radius:100px;
+      font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--teal);font-weight:500;
+    }
+
+    .hero-ctas {
+      display:flex;gap:1.1rem;flex-wrap:wrap;
+      opacity:0;animation:fadeUp .9s 1.1s ease forwards;
+    }
+    .btn-a {
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:.85rem 2rem;
+      background:var(--teal);color:var(--dark);
+      text-decoration:none;font-size:.82rem;font-weight:600;
+      letter-spacing:.08em;text-transform:uppercase;border-radius:2px;
+      transition:all .3s;overflow:hidden;position:relative;
+    }
+    .btn-a::after { content:'→';font-size:1rem;transition:transform .3s; }
+    .btn-a:hover { background:var(--teal2); }
+    .btn-a:hover::after { transform:translateX(4px); }
+    .btn-b {
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:.85rem 2rem;
+      border:1px solid rgba(94,184,176,.35);color:var(--cream);
+      text-decoration:none;font-size:.82rem;font-weight:500;
+      letter-spacing:.08em;text-transform:uppercase;border-radius:2px;
+      transition:all .3s;
+    }
+    .btn-b:hover { border-color:var(--teal);color:var(--teal);background:var(--teal-glow); }
+
+    /* Hero visual */
+    .hero-visual {
+      display:flex;justify-content:center;align-items:center;
+      opacity:0;animation:fadeIn 1.2s .5s ease forwards;
+      position:relative;
+    }
+    .photo-stack {
+      position:relative;width:min(380px,90%);
+    }
+    .photo-stack .photo-main {
+      width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;
+      border-radius:4px;display:block;position:relative;z-index:2;
+      filter:contrast(1.05) saturate(0.9);
+    }
+    .photo-stack::before {
+      content:'';
+      position:absolute;top:18px;right:-18px;bottom:-18px;left:18px;
+      border:1px solid rgba(94,184,176,.3);border-radius:4px;z-index:0;
+    }
+    .photo-stack::after {
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(11,12,15,.6) 0%,transparent 50%);
+      z-index:3;border-radius:4px;
+    }
+    .photo-float {
+      position:absolute;
+      bottom:-2rem;left:-2.5rem;
+      width:120px;aspect-ratio:3/4;
+      object-fit:cover;object-position:center top;
+      border-radius:4px;
+      border:3px solid var(--dark);
+      z-index:10;
+      filter:contrast(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,.5);
+    }
+    .hero-badge {
+      position:absolute;
+      top:2rem;right:-1.5rem;
+      background:var(--teal);color:var(--dark);
+      padding:.9rem 1.2rem;border-radius:3px;
+      z-index:10;text-align:center;
+    }
+    .hero-badge .bnum {
+      font-family:'Syne',sans-serif;font-weight:800;
+      font-size:1.6rem;line-height:1;display:block;
+    }
+    .hero-badge .blabel {
+      font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+      margin-top:.2rem;font-weight:600;
+    }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes fadeIn { from{opacity:0;}to{opacity:1;} }
+
+    /* Scroll arrow */
+    .scroll-hint {
+      position:absolute;bottom:2.5rem;left:50%;
+      transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:.5rem;
+      color:var(--dim);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;z-index:2;
+    }
+    .scroll-line { width:1px;height:44px;background:linear-gradient(to bottom,var(--teal),transparent);animation:scrollPulse 2s infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:.35;}50%{opacity:1;} }
+
+    /* ── METRICS ── */
+    .metrics {
+      background:var(--dark3);
+      border-top:1px solid rgba(94,184,176,.1);
+      border-bottom:1px solid rgba(94,184,176,.1);
+    }
+    .metrics-inner {
+      max-width:1220px;margin:0 auto;padding:3rem;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+    }
+    .metric {
+      text-align:center;padding:1rem;
+      border-right:1px solid rgba(255,255,255,.05);
+      opacity:0;transform:translateY(18px);transition:all .55s ease;
+    }
+    .metric:last-child { border-right:none; }
+    .metric.vis { opacity:1;transform:translateY(0); }
+    .m-num { font-family:'Syne',sans-serif;font-weight:800;font-size:2.8rem;color:var(--teal);line-height:1;display:block; }
+    .m-label { font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:.5rem; }
+
+    /* ── SECTIONS ── */
+    .sec { padding:6rem 3rem;max-width:1220px;margin:0 auto; }
+    .sec-label { display:flex;align-items:center;gap:.8rem;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin-bottom:1.2rem; }
+    .sec-label::before { content:'';width:22px;height:1px;background:var(--teal); }
+    .sec-head { font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);color:var(--cream);line-height:1.1;margin-bottom:1rem; }
+    .sec-head em { font-family:'Instrument Serif',serif;font-style:italic;color:var(--teal);font-weight:400; }
+
+    /* ── ABOUT ── */
+    #about { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center; }
+    .about-img { position:relative; }
+    .about-img img { width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:4px;filter:contrast(1.05) saturate(.9);display:block; }
+    .about-img::before {
+      content:'';position:absolute;
+      top:-14px;left:-14px;
+      width:50%;height:55%;
+      border-top:2px solid var(--teal);
+      border-left:2px solid var(--teal);
+      opacity:.45;z-index:-1;
+    }
+    .about-lozenge {
+      position:absolute;bottom:-1.5rem;right:-1.5rem;
+      background:var(--teal);color:var(--dark);
+      padding:1.1rem 1.5rem;border-radius:3px;
+      font-family:'Syne',sans-serif;font-weight:700;
+      font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.6;
+    }
+    .about-text p { font-size:.95rem;line-height:1.85;color:var(--dim);margin-bottom:1.3rem; }
+    .about-text p strong { color:var(--cream);font-weight:500; }
+    .pills { display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem; }
+    .pill { padding:.35rem .85rem;background:rgba(94,184,176,.1);border:1px solid rgba(94,184,176,.2);border-radius:100px;font-size:.72rem;color:var(--teal);letter-spacing:.06em;text-transform:uppercase; }
+
+    /* ── BOOK ── */
+    .book-sec {
+      background:linear-gradient(135deg,var(--dark2) 0%,var(--dark3) 100%);
+      border-top:1px solid rgba(94,184,176,.1);
+      border-bottom:1px solid rgba(94,184,176,.1);
+    }
+    .book-inner {
+      max-width:1220px;margin:0 auto;padding:6rem 3rem;
+      display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:center;
+    }
+    .book-cover {
+      position:relative;
+      background:linear-gradient(135deg,var(--dark4) 0%,var(--dark3) 100%);
+      border:1px solid rgba(94,184,176,.2);border-radius:4px;
+      aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:2rem;text-align:center;
+      box-shadow:0 40px 80px rgba(0,0,0,.5);
+    }
+    .book-cover::before {
+      content:'';position:absolute;left:0;top:0;bottom:0;
+      width:8px;
+      background:linear-gradient(to bottom,var(--teal),var(--orange));
+      border-radius:4px 0 0 4px;
+    }
+    .book-emoji { font-size:3.5rem;margin-bottom:1.2rem; }
+    .book-title-main {
+      font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;
+      color:var(--cream);line-height:1.15;margin-bottom:.6rem;
+    }
+    .book-sub { font-size:.78rem;letter-spacing:.1em;color:var(--teal);text-transform:uppercase; }
+    .book-author { margin-top:1.2rem;font-size:.75rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase; }
+    .book-desc .sec-head { margin-bottom:1.5rem; }
+    .book-desc p { font-size:.95rem;line-height:1.85;color:var(--dim);margin-bottom:1.3rem; }
+    .book-desc p strong { color:var(--cream);font-weight:500; }
+    .book-cta {
+      display:inline-flex;align-items:center;gap:.6rem;
+      margin-top:2rem;
+      padding:.9rem 2rem;
+      background:var(--orange);color:var(--dark);
+      text-decoration:none;font-size:.82rem;font-weight:600;
+      letter-spacing:.08em;text-transform:uppercase;border-radius:2px;
+      transition:background .3s;
+    }
+    .book-cta:hover { background:var(--orange2); }
+
+    /* ── CONTENT GRID ── */
+    .content-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem; }
+    .content-card {
+      background:var(--dark3);border:1px solid rgba(255,255,255,.05);
+      border-radius:4px;padding:2rem;position:relative;overflow:hidden;
+      opacity:0;transform:translateY(20px);transition:all .5s ease;
+    }
+    .content-card.vis { opacity:1;transform:translateY(0); }
+    .content-card::after {
+      content:'';position:absolute;bottom:0;left:0;right:0;
+      height:2px;background:linear-gradient(to right,var(--teal),var(--orange));
+      transform:scaleX(0);transform-origin:left;transition:transform .4s;
+    }
+    .content-card:hover::after { transform:scaleX(1); }
+    .content-card:hover { border-color:rgba(94,184,176,.2);transform:translateY(-4px); }
+    .cc-icon { font-size:2rem;margin-bottom:1.2rem;display:block; }
+    .cc-title { font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--cream);margin-bottom:.7rem; }
+    .cc-desc { font-size:.88rem;color:var(--dim);line-height:1.7; }
+
+    /* ── QUOTE ── */
+    .quote-sec {
+      background:var(--dark2);
+      border-top:1px solid rgba(94,184,176,.08);
+      border-bottom:1px solid rgba(94,184,176,.08);
+    }
+    .quote-inner {
+      max-width:820px;margin:0 auto;padding:6rem 3rem;text-align:center;
+    }
+    .q-mark {
+      font-family:'Instrument Serif',serif;
+      font-size:7rem;color:var(--teal);line-height:.4;
+      margin-bottom:1rem;display:block;opacity:.4;
+    }
+    .q-text {
+      font-family:'Instrument Serif',serif;font-style:italic;
+      font-size:clamp(1.4rem,2.8vw,2rem);color:var(--cream);line-height:1.55;
+      margin-bottom:1.8rem;
+    }
+    .q-by { font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal); }
+
+    /* ── SOCIAL ── */
+    .social-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem; }
+    .social-card {
+      background:var(--dark3);border:1px solid rgba(255,255,255,.05);
+      border-radius:4px;padding:2rem;
+      display:flex;align-items:center;gap:1.5rem;
+      opacity:0;transform:translateX(-20px);transition:all .5s ease;
+    }
+    .social-card.vis { opacity:1;transform:translateX(0); }
+    .social-card:hover { border-color:rgba(94,184,176,.25); }
+    .sc-icon { font-size:2.5rem;flex-shrink:0; }
+    .sc-platform { font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--cream);margin-bottom:.3rem; }
+    .sc-handle { font-size:.82rem;color:var(--teal);margin-bottom:.4rem; }
+    .sc-desc { font-size:.8rem;color:var(--dim);line-height:1.5; }
+
+    /* ── CONTACT ── */
+    #contact { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start; }
+    .contact-text p { font-size:.95rem;line-height:1.85;color:var(--dim);margin-bottom:2rem; }
+    .cinfo { display:flex;flex-direction:column;gap:1rem; }
+    .cinfo-item {
+      display:flex;align-items:center;gap:1rem;
+      padding:1rem 1.4rem;
+      background:var(--dark3);border:1px solid rgba(255,255,255,.05);border-radius:3px;
+      transition:border-color .3s;
+    }
+    .cinfo-item:hover { border-color:rgba(94,184,176,.3); }
+    .ci-icon { font-size:1.2rem;flex-shrink:0; }
+    .ci-text { font-size:.87rem;color:var(--dim); }
+    .ci-text strong { display:block;color:var(--cream);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem; }
+    .ci-text a { color:var(--teal);text-decoration:none; }
+    .form-box { background:var(--dark3);border:1px solid rgba(255,255,255,.06);padding:2.5rem;border-radius:4px; }
+    .fg { margin-bottom:1.4rem; }
+    .fg label { display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.55rem; }
+    .fg input,.fg textarea {
+      width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+      border-radius:2px;padding:.85rem 1rem;color:var(--cream);
+      font-family:'Manrope',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s;cursor:none;
+    }
+    .fg input:focus,.fg textarea:focus { border-color:var(--teal); }
+    .fg textarea { resize:vertical;min-height:110px; }
+    .f-submit {
+      width:100%;padding:1rem;background:var(--teal);border:none;
+      color:var(--dark);font-family:'Syne',sans-serif;font-weight:700;
+      font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
+      border-radius:2px;cursor:none;transition:background .3s;
+    }
+    .f-submit:hover { background:var(--teal2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background:var(--dark2);border-top:1px solid rgba(255,255,255,.05);
+      padding:3rem;text-align:center;
+    }
+    .f-logo { font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--cream);margin-bottom:1rem;letter-spacing:.04em; }
+    .f-logo span { color:var(--teal); }
+    .f-links { display:flex;justify-content:center;gap:2rem;list-style:none;margin-bottom:2rem;flex-wrap:wrap; }
+    .f-links a { font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .3s; }
+    .f-links a:hover { color:var(--teal); }
+    .f-copy { font-size:.75rem;color:var(--dim); }
+    .f-copy a { color:var(--teal);text-decoration:none; }
+
+    /* ── REVEAL ── */
+    .rev { opacity:0;transform:translateY(28px);transition:all .7s ease; }
+    .rev.vis { opacity:1;transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      nav { padding:1.2rem 1.5rem; }
+      nav.scrolled { padding:.9rem 1.5rem; }
+      .nav-links,.nav-cta { display:none; }
+      .hamburger { display:flex; }
+      .hero-wrap { grid-template-columns:1fr;padding:7rem 1.5rem 4rem;gap:3rem;text-align:center; }
+      .hero-eyebrow,.hero-eyebrow::before { justify-content:center; }
+      .hero-eyebrow { justify-content:center; }
+      .hero-ctas { justify-content:center; }
+      .hero-tags { justify-content:center; }
+      .hero-visual { order:-1; }
+      .photo-stack { width:min(260px,85%); }
+      .photo-float { width:90px;left:-1.5rem;bottom:-1.5rem; }
+      .hero-badge { top:1.5rem;right:-1rem; }
+      .metrics-inner { grid-template-columns:repeat(2,1fr); }
+      .metric { border-right:none;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:1.5rem; }
+      #about { grid-template-columns:1fr;gap:3rem; }
+      .about-img { max-width:360px;margin:0 auto; }
+      .about-lozenge { right:0;bottom:-1rem; }
+      .book-inner { grid-template-columns:1fr;gap:3rem; }
+      .book-cover { max-width:280px;margin:0 auto; }
+      .content-grid { grid-template-columns:1fr; }
+      .social-grid { grid-template-columns:1fr; }
+      #contact { grid-template-columns:1fr;gap:3rem; }
+      .sec { padding:4rem 1.5rem; }
+      .book-inner,.quote-inner { padding:4rem 1.5rem; }
+      footer { padding:2.5rem 1.5rem; }
+      body { cursor:auto; }
+      .cur,.cur-ring { display:none; }
+    }
+    @media(max-width:480px) {
+      .hero-name { font-size:2.9rem; }
+      .metrics-inner { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cur" id="cur"></div>
+  <div class="cur-ring" id="curRing"></div>
+
+  <!-- MOBILE MENU -->
+  <div class="mob-menu" id="mobMenu">
+    <a href="#about" onclick="closeMob()">À Propos</a>
+    <a href="#livre" onclick="closeMob()">Mon Livre</a>
+    <a href="#contenus" onclick="closeMob()">Contenus</a>
+    <a href="#contact" onclick="closeMob()">Contact</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">Abel <span>Boutcheu</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">À Propos</a></li>
+      <li><a href="#livre">Mon Livre</a></li>
+      <li><a href="#contenus">Contenus</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Me Contacter</a>
+    <div class="hamburger" id="hbg" onclick="toggleMob()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-wrap">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Influenceur · Auteur · Coach</div>
+        <h1 class="hero-name">Abel<br><span class="accent">Boutcheu</span></h1>
+        <p class="hero-subtitle">La vérité sur les relations amoureuses,<br>dite sans filtre ni compromis.</p>
+        <div class="hero-tags">
+          <span class="tag">TikTok Viral</span>
+          <span class="tag">Coach Couple</span>
+          <span class="tag">Auteur</span>
+          <span class="tag">Afrique Francophone</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#livre" class="btn-a">Découvrir mon livre</a>
+          <a href="#contenus" class="btn-b">Voir mes contenus</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-stack">
+          <img src="ab1.jpg" alt="Abel Boutcheu" class="photo-main" />
+          <img src="ab3.jpg" alt="Abel Boutcheu" class="photo-float" />
+          <div class="hero-badge">
+            <span class="bnum">🔥</span>
+            <div class="blabel">Viral<br>TikTok</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metrics-inner">
+      <div class="metric">
+        <span class="m-num">100K<span style="font-size:1.2rem">+</span></span>
+        <div class="m-label">Abonnés<br>Toutes plateformes</div>
+      </div>
+      <div class="metric">
+        <span class="m-num">1</span>
+        <div class="m-label">Livre publié<br>La Femme Prédatrice</div>
+      </div>
+      <div class="metric">
+        <span class="m-num">∞</span>
+        <div class="m-label">Vérités<br>sans compromis</div>
+      </div>
+      <div class="metric">
+        <span class="m-num">4</span>
+        <div class="m-label">Pays couverts<br>Afrique francophone</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="about-img rev">
+      <img src="ab2.jpg" alt="Abel Boutcheu" />
+      <div class="about-lozenge">Créateur<br>de contenu</div>
+    </div>
+    <div class="about-text">
+      <div class="sec-label">Qui suis-je ?</div>
+      <h2 class="sec-head">Un regard <em>sans filtre</em><br>sur l'amour & les couples</h2>
+      <p>
+        <strong>Abel Boutcheu</strong> est un créateur de contenu africain qui a su conquérir 
+        des centaines de milliers de personnes grâce à sa franchise déconcertante et à 
+        sa capacité à démystifier les dynamiques de couple.
+      </p>
+      <p>
+        À travers ses vidéos virales sur TikTok et Facebook, il aborde sans tabou les 
+        grandes questions qui traversent les relations amoureuses en Afrique et dans 
+        la diaspora : <strong>le mariage, la trahison, les critères masculins, les comportements 
+        féminins</strong> et les silences qui brisent les couples.
+      </p>
+      <p>
+        Auteur du livre percutant <strong>« La Femme Prédatrice »</strong>, il est devenu 
+        une référence incontournable pour une génération qui cherche la vérité sur les 
+        relations — non pas des conseils de salon, mais des analyses crues, vécues, 
+        ancrées dans la réalité africaine.
+      </p>
+      <div class="pills">
+        <span class="pill">Relations Amoureuses</span>
+        <span class="pill">Couple & Mariage</span>
+        <span class="pill">Psychologie</span>
+        <span class="pill">Contenu viral</span>
+        <span class="pill">Auteur</span>
+        <span class="pill">Diaspora africaine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <div class="book-sec" id="livre">
+    <div class="book-inner">
+      <div class="book-cover rev">
+        <div class="book-emoji">📖</div>
+        <div class="book-title-main">La Femme<br>Prédatrice</div>
+        <div class="book-sub">Démontage à nu des Djandjous</div>
+        <div class="book-author">— Abel Boutcheu</div>
+      </div>
+      <div class="book-desc">
+        <div class="sec-label">Mon Livre</div>
+        <h2 class="sec-head">Le livre qui <em>démonte</em><br>tout à nu</h2>
+        <p>
+          <strong>« La Femme Prédatrice »</strong> est le livre que personne n'osait écrire. 
+          Abel Boutcheu plonge dans les mécanismes les plus secrets des femmes 
+          qui prédatent les hommes — les fameuses <em>djandjous</em> — pour en 
+          exposer les stratégies, les signaux d'alerte et les moyens de s'en 
+          protéger.
+        </p>
+        <p>
+          Sans langue de bois, avec humour et profondeur, ce livre est devenu 
+          un <strong>phénomène viral</strong> dans toute l'Afrique francophone. Il s'adresse 
+          aux hommes qui veulent ouvrir les yeux, et aux femmes prêtes à 
+          regarder la vérité en face.
+        </p>
+        <p>
+          Des milliers de lecteurs ont déjà transformé leur rapport aux relations 
+          amoureuses grâce à cet ouvrage. Maintenant c'est ton tour.
+        </p>
+        <a href="https://wa.me/393520120233" target="_blank" rel="noopener" class="book-cta">
+          Commander via WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-sec">
+    <div class="quote-inner rev">
+      <span class="q-mark">"</span>
+      <p class="q-text">
+        Les hommes ouvrent les yeux. On va vous manger tout crus les gars — 
+        vous n'êtes pas prêts. La vérité ne fait pas plaisir, 
+        mais elle libère.
+      </p>
+      <div class="q-by">— Abel Boutcheu</div>
+    </div>
+  </div>
+
+  <!-- CONTENUS -->
+  <section class="sec" id="contenus">
+    <div class="sec-label">Thématiques</div>
+    <h2 class="sec-head">Des <em>contenus</em> qui font réfléchir</h2>
+    <div class="content-grid">
+      <div class="content-card">
+        <span class="cc-icon">💑</span>
+        <h3 class="cc-title">Couple & Mariage</h3>
+        <p class="cc-desc">La vérité crue sur le mariage en Afrique. Ses exigences, ses illusions, ses vraies fondations. Pas de romantisme artificiel, juste la réalité.</p>
+      </div>
+      <div class="content-card">
+        <span class="cc-icon">🧠</span>
+        <h3 class="cc-title">Psychologie des Relations</h3>
+        <p class="cc-desc">Comprendre les mécanismes qui gouvernent les comportements dans les relations : manipulation, attachement, cycles toxiques et liberation.</p>
+      </div>
+      <div class="content-card">
+        <span class="cc-icon">👁️</span>
+        <h3 class="cc-title">Réveil Masculin</h3>
+        <p class="cc-desc">Des contenus pour aider les hommes à ouvrir les yeux, à développer leur discernement et à construire des relations basées sur la lucidité.</p>
+      </div>
+      <div class="content-card">
+        <span class="cc-icon">🔥</span>
+        <h3 class="cc-title">Débats Viraux</h3>
+        <p class="cc-desc">Des sujets qui font réagir, débattre et progresser. Abel crée des espaces de discussion francs où hommes et femmes s'affrontent sur la vérité.</p>
+      </div>
+      <div class="content-card">
+        <span class="cc-icon">💡</span>
+        <h3 class="cc-title">Coaching & Conseils</h3>
+        <p class="cc-desc">Au-delà du divertissement, des conseils actionnables pour transformer ses relations, sortir des cycles répétitifs et avancer avec clarté.</p>
+      </div>
+      <div class="content-card">
+        <span class="cc-icon">🌍</span>
+        <h3 class="cc-title">Culture Africaine</h3>
+        <p class="cc-desc">L'amour vu depuis l'Afrique francophone. Ses codes, ses défis spécifiques, ses richesses culturelles — un regard ancré et authentique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="sec">
+    <div class="sec-label">Retrouvez-moi</div>
+    <h2 class="sec-head">Sur les <em>réseaux sociaux</em></h2>
+    <div class="social-grid">
+      <div class="social-card">
+        <div class="sc-icon">📘</div>
+        <div>
+          <div class="sc-platform">Facebook</div>
+          <div class="sc-handle">
+            <a href="https://www.facebook.com/abel.boutcheu" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;">@abel.boutcheu</a>
+          </div>
+          <div class="sc-desc">Analyses, débats, réflexions sur les couples et les relations. Communauté engagée.</div>
+        </div>
+      </div>
+      <div class="social-card">
+        <div class="sc-icon">🎵</div>
+        <div>
+          <div class="sc-platform">TikTok</div>
+          <div class="sc-handle">
+            <a href="https://www.tiktok.com/@abelboutcheu" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;">@abelboutcheu</a>
+          </div>
+          <div class="sc-desc">Vidéos virales, histoires percutantes, vérités sans filtre sur l'amour en Afrique.</div>
+        </div>
+      </div>
+      <div class="social-card">
+        <div class="sc-icon">💬</div>
+        <div>
+          <div class="sc-platform">WhatsApp</div>
+          <div class="sc-handle" style="color:var(--teal);">Commander le livre</div>
+          <div class="sc-desc">Pour acquérir « La Femme Prédatrice » directement. Contact personnel et rapide.</div>
+        </div>
+      </div>
+      <div class="social-card">
+        <div class="sc-icon">🎙️</div>
+        <div>
+          <div class="sc-platform">Conférences & Invitations</div>
+          <div class="sc-handle" style="color:var(--teal);">Plateau · Événements</div>
+          <div class="sc-desc">Abel intervient en conférences, émissions, podcasts et événements sur les thématiques des relations.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="contact-text">
+      <div class="sec-label">Parlons-nous</div>
+      <h2 class="sec-head">Prendre <em>contact</em></h2>
+      <p>
+        Invitation à une émission, collaboration, coaching personnalisé 
+        ou commande du livre ? Utilisez le formulaire ou contactez 
+        Abel directement via WhatsApp.
+      </p>
+      <div class="cinfo">
+        <div class="cinfo-item">
+          <span class="ci-icon">📍</span>
+          <div class="ci-text"><strong>Localisation</strong>Cameroun · Diaspora africaine</div>
+        </div>
+        <div class="cinfo-item">
+          <span class="ci-icon">📘</span>
+          <div class="ci-text"><strong>Facebook</strong><a href="https://www.facebook.com/abel.boutcheu" target="_blank" rel="noopener">facebook.com/abel.boutcheu</a></div>
+        </div>
+        <div class="cinfo-item">
+          <span class="ci-icon">💬</span>
+          <div class="ci-text"><strong>WhatsApp (Livre)</strong><a href="https://wa.me/393520120233" target="_blank" rel="noopener">+39 352 012 0233</a></div>
+        </div>
+        <div class="cinfo-item">
+          <span class="ci-icon">🎵</span>
+          <div class="ci-text"><strong>TikTok</strong><a href="https://www.tiktok.com/@abelboutcheu" target="_blank" rel="noopener">@abelboutcheu</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-box rev">
+      <div class="fg">
+        <label>Votre nom complet</label>
+        <input type="text" placeholder="Prénom et Nom" />
+      </div>
+      <div class="fg">
+        <label>Adresse e-mail</label>
+        <input type="email" placeholder="votre@email.com" />
+      </div>
+      <div class="fg">
+        <label>Sujet</label>
+        <input type="text" placeholder="Collaboration, livre, coaching..." />
+      </div>
+      <div class="fg">
+        <label>Votre message</label>
+        <textarea placeholder="Décrivez votre demande..."></textarea>
+      </div>
+      <button class="f-submit" id="fsub">Envoyer le message</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-logo">ABEL <span>BOUTCHEU</span></div>
+    <ul class="f-links">
+      <li><a href="#about">À Propos</a></li>
+      <li><a href="#livre">Mon Livre</a></li>
+      <li><a href="#contenus">Contenus</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="f-copy">
+      © 2025 Abel Boutcheu — Auteur · Influenceur · Coach &nbsp;|&nbsp;
+      Site réalisé par <a href="#">Président Amoussou</a>
+    </p>
+  </footer>
+
+  <script>
+    // CURSOR
+    const cur = document.getElementById('cur');
+    const ring = document.getElementById('curRing');
+    let mx=-100,my=-100,rx=-100,ry=-100;
+    document.addEventListener('mousemove', e=>{mx=e.clientX;my=e.clientY;});
+    (function tick(){
+      cur.style.transform=`translate(${mx-5}px,${my-5}px)`;
+      rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+      ring.style.transform=`translate(${rx-19}px,${ry-19}px)`;
+      requestAnimationFrame(tick);
+    })();
+    document.querySelectorAll('a,button,.content-card,.social-card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ring.style.transform+=' scale(1.4)';ring.style.opacity='1';});
+      el.addEventListener('mouseleave',()=>{ring.style.opacity='.55';});
+    });
+
+    // NAVBAR
+    const navbar=document.getElementById('nav');
+    window.addEventListener('scroll',()=>{ navbar.classList.toggle('scrolled',scrollY>60); });
+
+    // MOBILE MENU
+    function toggleMob(){
+      document.getElementById('hbg').classList.toggle('open');
+      document.getElementById('mobMenu').classList.toggle('open');
+    }
+    function closeMob(){
+      document.getElementById('hbg').classList.remove('open');
+      document.getElementById('mobMenu').classList.remove('open');
+    }
+
+    // SCROLL REVEAL
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('vis'); }
+      });
+    },{threshold:.1});
+    document.querySelectorAll('.rev,.metric,.content-card,.social-card').forEach(el=>obs.observe(el));
+
+    // Stagger
+    document.querySelectorAll('.content-card').forEach((c,i)=>c.style.transitionDelay=`${i*.07}s`);
+    document.querySelectorAll('.social-card').forEach((c,i)=>c.style.transitionDelay=`${i*.1}s`);
+    document.querySelectorAll('.metric').forEach((c,i)=>c.style.transitionDelay=`${i*.1}s`);
+
+    // Parallax
+    window.addEventListener('scroll',()=>{
+      const bg=document.querySelector('.hero-bg');
+      if(bg) bg.style.transform=`translateY(${scrollY*.28}px)`;
+    });
+
+    // Form
+    document.getElementById('fsub').addEventListener('click',function(){
+      this.textContent='✓ Message envoyé !';
+      this.style.background='#4caf50';
+      setTimeout(()=>{this.textContent='Envoyer le message';this.style.background='';},3000);
+    });
+  </script>
+</body>
+</html>
